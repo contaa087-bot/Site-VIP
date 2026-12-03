@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>Painel ADM - Controle & Métricas</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -17,7 +18,10 @@
       --border: rgba(255,255,255,0.1);
     }
     
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 16px; margin: 0; }
+    * { user-select: none; -webkit-user-select: none; }
+    input, select { user-select: text; -webkit-user-select: text; }
+
+    body { display: none; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 16px; margin: 0; }
     h1 { font-size: 20px; text-align: center; margin-bottom: 16px; }
     
     .tabs-nav { display: flex; gap: 8px; margin-bottom: 16px; }
@@ -38,6 +42,7 @@
     th { color: var(--sub); background: rgba(255,255,255,0.03); }
     
     .badge { background: #22c55e22; color: #22c55e; padding: 2px 6px; border-radius: 4px; font-weight: bold; white-space: nowrap; display: inline-block; margin: 2px 0; }
+    .badge-manual { background: #facc1522; color: #facc15; padding: 2px 6px; border-radius: 4px; font-weight: bold; white-space: nowrap; display: inline-block; margin: 2px 0; }
     .countdown-text { color: var(--yellow); font-weight: 600; font-size: 11px; white-space: nowrap; }
     .expired-text { color: var(--red); font-weight: 600; font-size: 11px; white-space: nowrap; }
     
@@ -45,7 +50,6 @@
     .user-email { font-weight: 600; color: #fff; font-size: 13px; word-break: break-all; }
     .user-id { font-size: 10px; color: var(--sub); font-family: monospace; opacity: 0.8; word-break: break-all; }
 
-    /* DASHBOARD MÉTRICAS */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -73,7 +77,7 @@
     }
   </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
 
   <h1>📱 Painel ADM</h1>
 
@@ -86,7 +90,7 @@
   <div id="aba-liberacao" class="tab-content active">
     <div class="card">
       <h2>⚡ Liberação Manual (PayPal / PIX)</h2>
-      <input type="email" id="adm-email" placeholder="E-mail do Cliente">
+      <input type="email" id="adm-email" placeholder="E-mail do Cliente" autocomplete="off">
       <select id="adm-categoria">
         <option value="amador">Amador VIP</option>
         <option value="cam">Spycam VIP</option>
@@ -99,12 +103,32 @@
         <option value="90">3 Meses (90 Dias)</option>
         <option value="365">1 Ano (365 Dias)</option>
       </select>
+      <input type="password" id="adm-codigo" placeholder="🔑 Código de Segurança ADM" autocomplete="off">
       <button class="btn-primary" onclick="liberarAcessoManual()">LIBERAR ACESSO AGORA</button>
     </div>
 
+    <!-- TABELA 1: LIBERAÇÕES MANUAIS -->
     <div class="card">
-      <h2>🛒 Últimas Vendas / Liberações (Mais recentes no topo)</h2>
-      <button onclick="carregarVendas()" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); cursor: pointer;">🔄 Atualizar Vendas</button>
+      <h2>🛠️ Liberações Manuais (compras_manuais)</h2>
+      <button onclick="carregarManuais()" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); cursor: pointer;">🔄 Atualizar Manuais</button>
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente / User ID</th>
+            <th>Cat. / Planos</th>
+            <th>Tempo Restante</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-manuais">
+          <tr><td colspan="3" style="text-align:center;">Carregando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TABELA 2: VENDAS AUTOMÁTICAS -->
+    <div class="card">
+      <h2>🛒 Vendas Automáticas (compras_usuario)</h2>
+      <button onclick="carregarVendas()" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); cursor: pointer;">🔄 Atualizar Automáticas</button>
       <table>
         <thead>
           <tr>
@@ -123,7 +147,7 @@
   <!-- ABA 2: MÉTRICAS & RESUMO -->
   <div id="aba-metricas" class="tab-content">
     <div class="card">
-      <h2>📊 Resumo das Ativações VIPs</h2>
+      <h2>📊 Resumo das Ativações VIPs (Automáticas + Manuais)</h2>
       
       <div class="metrics-grid">
         <div class="metric-box">
@@ -153,6 +177,20 @@
   </div>
 
   <script>
+    // Bloqueio de atalhos de inspeção e botão direito
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      const k = (e.key || '').toUpperCase();
+      if (
+        e.keyCode === 123 ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'K'].includes(k)) ||
+        (e.ctrlKey && ['U', 'S'].includes(k))
+      ) {
+        e.preventDefault();
+        return false;
+      }
+    });
+
     const SUPABASE_URL = 'https://xjvkyofktqojuyequuxe.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable__w-crANhzjiYKJuh2AX39w_Kz1-Rf74'; 
     const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -163,11 +201,12 @@
 
     window.onload = async () => {
       const { data: { session } } = await _supabase.auth.getSession();
-      if (!session || !EMAILS_ADMIN.includes(session.user.email)) {
-        alert("Acesso restrito apenas ao administrador.");
-        window.location.href = "index.html";
+      if (!session || !EMAILS_ADMIN.includes(session.user.email.toLowerCase())) {
+        window.location.replace("index.html");
         return;
       }
+      document.body.style.display = 'block';
+      carregarManuais();
       carregarVendas();
       carregarMetricas();
     };
@@ -208,6 +247,54 @@
       }
     }
 
+    function escaparHTML(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+      }[m]));
+    }
+
+    async function carregarManuais() {
+      const tbody = document.getElementById('tabela-manuais');
+      tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">Carregando...</td></tr>';
+
+      const { data: lista, error } = await _supabase
+        .from('compras_manuais')
+        .select('*')
+        .order('data_compra', { ascending: false })
+        .limit(50);
+
+      if (error) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--red);">Erro ao carregar liberações manuais.</td></tr>';
+        return;
+      }
+
+      if (!lista || lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">Nenhuma liberação manual encontrada.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = '';
+      lista.forEach(item => {
+        const tempoRestanteHtml = calcularTempoRestante(item.data_expiracao);
+        const emailCliente = escaparHTML(item.email || 'E-mail não informado');
+        const idExibicao = escaparHTML(item.user_id || 'Sem ID (Aguardando Cadastro)');
+
+        tbody.innerHTML += `
+          <tr>
+            <td>
+              <div class="user-info">
+                <span class="user-email">${emailCliente}</span>
+                <span class="user-id">ID: ${idExibicao}</span>
+              </div>
+            </td>
+            <td><span class="badge-manual">${escaparHTML(item.categoria_id)}</span></td>
+            <td>${tempoRestanteHtml}</td>
+          </tr>
+        `;
+      });
+    }
+
     async function carregarVendas() {
       const tbody = document.getElementById('tabela-vendas');
       tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">Carregando...</td></tr>';
@@ -219,7 +306,6 @@
         .limit(50);
 
       if (erroCompras) {
-        console.error("Erro Supabase:", erroCompras);
         tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--red);">Erro ao carregar vendas.</td></tr>';
         return;
       }
@@ -232,8 +318,8 @@
       tbody.innerHTML = '';
       compras.forEach(item => {
         const tempoRestanteHtml = calcularTempoRestante(item.data_expiracao);
-        const emailCliente = item.email || 'E-mail não informado';
-        const idExibicao = item.user_id ? item.user_id : 'Sem ID (Aguardando Cadastro)';
+        const emailCliente = escaparHTML(item.email || 'E-mail não informado');
+        const idExibicao = escaparHTML(item.user_id || 'Sem ID (Aguardando Cadastro)');
 
         tbody.innerHTML += `
           <tr>
@@ -243,7 +329,7 @@
                 <span class="user-id">ID: ${idExibicao}</span>
               </div>
             </td>
-            <td><span class="badge">${item.categoria_id}</span></td>
+            <td><span class="badge">${escaparHTML(item.categoria_id)}</span></td>
             <td>${tempoRestanteHtml}</td>
           </tr>
         `;
@@ -253,12 +339,15 @@
     async function carregarMetricas() {
       const agoraStr = new Date().toISOString();
 
-      const { data, error } = await _supabase
-        .from('compras_usuario')
-        .select('categoria_id')
-        .gt('data_expiracao', agoraStr);
+      const [resAuto, resManual] = await Promise.all([
+        _supabase.from('compras_usuario').select('categoria_id').gt('data_expiracao', agoraStr),
+        _supabase.from('compras_manuais').select('categoria_id').gt('data_expiracao', agoraStr)
+      ]);
 
-      if (error || !data) return;
+      const data = [
+        ...(resAuto.data || []),
+        ...(resManual.data || [])
+      ];
 
       let countTotal = data.length;
       let countCorno = 0;
@@ -285,10 +374,16 @@
     async function liberarAcessoManual() {
       const email = document.getElementById('adm-email').value.trim().toLowerCase();
       const categoriaSelecionada = document.getElementById('adm-categoria').value;
-      const dias = parseInt(document.getElementById('adm-dias').value);
+      const dias = parseInt(document.getElementById('adm-dias').value, 10);
+      const codigoAdm = document.getElementById('adm-codigo').value.trim();
 
       if (!email) {
         alert("Digite o e-mail do cliente.");
+        return;
+      }
+
+      if (!codigoAdm) {
+        alert("Digite o código de segurança ADM.");
         return;
       }
 
@@ -302,10 +397,11 @@
       let errosOcorridos = [];
 
       for (const catId of categoriasParaLiberar) {
-        const { error } = await _supabase.rpc('liberar_categoria_pix', {
+        const { error } = await _supabase.rpc('liberar_acesso_manual', {
           p_email: email,
           p_categoria_id: catId,
-          p_dias: dias
+          p_dias: dias,
+          p_codigo_adm: codigoAdm
         });
 
         if (error) {
@@ -316,9 +412,10 @@
       if (errosOcorridos.length > 0) {
         alert("Erro ao liberar acesso: " + errosOcorridos.join(', '));
       } else {
-        alert(`✅ Acesso liberado com sucesso para ${email} (${categoriasParaLiberar.join(', ')})!`);
+        alert(`✅ Acesso manual liberado com sucesso para ${email} (${categoriasParaLiberar.join(', ')})!`);
         document.getElementById('adm-email').value = '';
-        carregarVendas();
+        document.getElementById('adm-codigo').value = '';
+        carregarManuais();
         carregarMetricas();
       }
     }
