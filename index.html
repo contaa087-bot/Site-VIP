@@ -84,7 +84,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* BARRA DE ESCASSEZ FIXA NO TOPO */
     .top-notice-bar {
       position: sticky;
       top: 0;
@@ -135,7 +134,6 @@
       background: rgba(0, 0, 0, 0.55);
     }
 
-    /* HEADER */
     header {
       background: rgba(3, 3, 5, 0.88);
       border-bottom: 1px solid var(--border-line);
@@ -228,7 +226,6 @@
       z-index: 1;
     }
 
-    /* NAVEGAÇÃO DA COMUNIDADE (3 ABAS) */
     .community-nav {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -274,7 +271,6 @@
       display: block;
     }
 
-    /* MURAL / POSTS DA COMUNIDADE */
     .feed-card {
       background: var(--card-bg);
       border: 1px solid var(--border-line);
@@ -325,7 +321,6 @@
       flex-wrap: wrap;
     }
 
-    /* HERO BANNER */
     .hero-banner {
       position: relative;
       background: radial-gradient(circle at top, rgba(255, 42, 95, 0.14) 0%, rgba(10, 11, 16, 0.92) 70%);
@@ -404,7 +399,6 @@
       box-shadow: 0 0 38px rgba(255, 42, 95, 0.65);
     }
 
-    /* DEMO */
     .demo-section {
       background: var(--card-bg);
       border: 1px solid var(--border-line);
@@ -445,7 +439,6 @@
       object-fit: contain;
     }
 
-    /* GRID DE CARDS */
     .grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -534,7 +527,6 @@
 
     .card-body { padding: 20px; }
 
-    /* PREVIEW CARROSSEL */
     .preview-carousel-wrapper {
       position: relative;
       margin-bottom: 20px;
@@ -607,7 +599,6 @@
       object-fit: contain;
     }
 
-    /* BOTÃO DE TELA CHEIA FLUTUANTE NO VÍDEO */
     .btn-fullscreen-overlay {
       position: absolute;
       bottom: 8px;
@@ -631,7 +622,6 @@
       background: rgba(255, 42, 95, 0.45);
     }
 
-    /* BENEFÍCIOS */
     .vip-description { margin-bottom: 20px; }
 
     .vip-description p {
@@ -663,7 +653,6 @@
       flex-shrink: 0;
     }
 
-    /* PREÇO COMBO */
     .combo-price-box {
       display: flex;
       align-items: baseline;
@@ -694,7 +683,6 @@
       font-weight: 800;
     }
 
-    /* BOTÕES */
     .plan-actions {
       display: flex;
       flex-direction: column;
@@ -790,7 +778,6 @@
       gap: 6px;
     }
 
-    /* TAGS CHAT */
     .tag-vip-amarela {
       background: linear-gradient(135deg, #ff2a5f, #990022);
       color: #fff;
@@ -837,7 +824,6 @@
     .btn-ban-user { background: #7c3aed; }
     .btn-ban-user:hover { background: #6d28d9; }
 
-    /* NOTIFICAÇÃO SOCIAL PROOF */
     .social-proof-toast {
       position: fixed;
       bottom: 20px;
@@ -894,7 +880,6 @@
       color: #ff80a4;
     }
 
-    /* FAQ / PERGUNTAS FREQUENTES */
     .faq-section {
       margin-top: 36px;
       background: var(--card-bg);
@@ -938,7 +923,6 @@
       line-height: 1.5;
     }
 
-    /* REVIEWS */
     .reviews-section {
       margin-top: 28px;
       background: var(--card-bg);
@@ -998,7 +982,6 @@
       line-height: 1.5;
     }
 
-    /* RODAPÉ */
     footer {
       margin-top: 46px;
       background: rgba(10, 11, 16, 0.95);
@@ -1029,7 +1012,6 @@
     }
     .footer-link:hover { color: var(--accent-red); }
 
-    /* MODAIS */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -1472,97 +1454,7 @@
           </div>
         </div>
 
-        <!-- 4. NOVO VIP FAMOSINHAS -->
-        <div class="card" id="card-famosinhas">
-          <div class="card-header">
-            <h3>✨ FAMOSINHAS VIP ✨</h3>
-            <div class="card-badges">
-              <span class="plan-badge">NOVO VIP</span>
-              <span class="status-badge bloqueado" id="badge-famosinhas">🔒 Bloqueado</span>
-            </div>
-          </div>
-
-          <div class="card-body">
-            <div class="preview-carousel-wrapper">
-              <div class="carousel-hint">
-                <span>🎬 PRÉVIAS FAMOSINHAS VIP</span>
-                <span>Deslize para o lado ➔</span>
-              </div>
-              <div class="preview-carousel">
-                <div class="video-item">
-                  <video controls preload="metadata" playsinline loop muted>
-                    <source src="videos/famosinhas-1.mp4" type="video/mp4">
-                  </video>
-                  <button class="btn-fullscreen-overlay" onclick="toggleFullscreen(this)">⛶ Tela Cheia</button>
-                </div>
-                <div class="video-item">
-                  <video controls preload="metadata" playsinline loop muted>
-                    <source src="videos/famosinhas-2.mp4" type="video/mp4">
-                  </video>
-                  <button class="btn-fullscreen-overlay" onclick="toggleFullscreen(this)">⛶ Tela Cheia</button>
-                </div>
-                <div class="video-item">
-                  <video controls preload="metadata" playsinline loop muted>
-                    <source src="videos/famosinhas-3.mp4" type="video/mp4">
-                  </video>
-                  <button class="btn-fullscreen-overlay" onclick="toggleFullscreen(this)">⛶ Tela Cheia</button>
-                </div>
-                <div class="video-item">
-                  <video controls preload="metadata" playsinline loop muted>
-                    <source src="videos/famosinhas-4.mp4" type="video/mp4">
-                  </video>
-                  <button class="btn-fullscreen-overlay" onclick="toggleFullscreen(this)">⛶ Tela Cheia</button>
-                </div>
-                <div class="video-item">
-                  <video controls preload="metadata" playsinline loop muted>
-                    <source src="videos/famosinhas-5.mp4" type="video/mp4">
-                  </video>
-                  <button class="btn-fullscreen-overlay" onclick="toggleFullscreen(this)">⛶ Tela Cheia</button>
-                </div>
-                <div class="video-item">
-                  <video controls preload="metadata" playsinline loop muted>
-                    <source src="videos/famosinhas-6.mp4" type="video/mp4">
-                  </video>
-                  <button class="btn-fullscreen-overlay" onclick="toggleFullscreen(this)">⛶ Tela Cheia</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="vip-description">
-              <p>O acervo mais disputado da web com conteúdos exclusivos e packs pesados das famosas:</p>
-              <ul class="benefits-list">
-                <li><span class="check">✓</span> <b>Acesso VIP Completo (30 Dias)</b></li>
-                <li><span class="check">✓</span> Conteúdos proibidos, nudes e packs vazados</li>
-                <li><span class="check">✓</span> Vídeos amadores vazados de influenciadoras e modelos da internet</li>
-                <li><span class="check">✓</span> Gravações íntimas em alta definição e sem censura</li>
-                <li><span class="check">✓</span> Videos Das Famosas dando o cuzinho</li>
-                <li><span class="check">✓</span> Famosas mostrando a Buceta</li>
-                <li><span class="check">✓</span> Masturbação, gemendo gostoso, e gozando!</li>
-                <li><span class="check">✓</span> ✅ Venham Conferir</li>
-              </ul>
-            </div>
-
-            <div class="combo-price-box">
-              <span class="combo-price-de">De R$ 35,00</span>
-              <span class="combo-price-por">Por R$ 15,61</span>
-              <span class="combo-badge-discount">LANÇAMENTO</span>
-            </div>
-
-            <div class="plan-actions" id="actions-famosinhas">
-              <button id="buy-famosinhas" class="btn-buy" onclick="iniciarCompra('famosinhas')">
-                ✨ LIBERAR FAMOSINHAS VIP (R$ 15,61)
-              </button>
-              <a href="https://t.me/ksuporte?text=Hello%20I%20%20need%20Paypal%20support%20site" target="_blank" class="btn-paypal" id="paypal-famosinhas">
-                🌐 Buy with PayPal (Telegram Support)
-              </a>
-            </div>
-
-            <a href="famosinhas.html" id="access-famosinhas" class="btn-access" style="display:none;">ENTRAR NA GALERIA FAMOSINHAS</a>
-            <div class="texto-seguranca">🔒 Aceitamos Cartão e Pix • Liberação Automática • Pagamento 100% Discreto</div>
-          </div>
-        </div>
-
-        <!-- 5. NOVO VIP CORNO / HOTWIFE -->
+        <!-- 4. NOVO VIP CORNO / HOTWIFE -->
         <div class="card card-promo-dupla" id="card-corno">
           <div class="card-header" style="background: linear-gradient(180deg, rgba(255, 42, 95, 0.16) 0%, #11131c 100%);">
             <h3>🐂 CORNOS, CUCKOLD & HOTWIFE 💋</h3>
@@ -1956,7 +1848,6 @@
 
   <script src="links-cam.js"></script>
 
-  <!-- CONTROLE DE ABAS DA COMUNIDADE -->
   <script>
     function alternarAba(abaNome, btnElement) {
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
@@ -1973,7 +1864,6 @@
     }
   </script>
 
-  <!-- SCRIPT DE TELA CHEIA -->
   <script>
     let scrollPosicaoAntesFullscreen = 0;
 
@@ -2032,11 +1922,10 @@
     });
   </script>
 
-  <!-- SCRIPT SOCIAL PROOF -->
   <script>
     (function iniciarNotificacoesCompras() {
       const nomes = ['R***ro', 'J***o', 'M***us', 'C***ber', 'L***as', 'G***el', 'F***pe', 'B***no'];
-      const planos = ['PROMOÇÃO DUPLA', 'Corno & Hotwife VIP (R$ 10,65)', 'Famosinhas VIP', 'Plano Amador Premium'];
+      const planos = ['PROMOÇÃO DUPLA', 'Corno & Hotwife VIP (R$ 10,65)', 'Plano Amador Premium'];
 
       const toast = document.getElementById('socialProofToast');
       const elName = document.getElementById('socialProofName');
@@ -2064,7 +1953,6 @@
     })();
   </script>
 
-  <!-- SCRIPT POP-UP +18 -->
   <script>
     (function() {
       const popup = document.getElementById("popup-idade");
@@ -2086,7 +1974,6 @@
     })();
   </script>
 
-  <!-- SUPABASE + CHAT + PERFIL + MODERAÇÃO (100% ORIGINAL INTACTO SEM RANKING) -->
   <script>
     const SUPABASE_URL = 'https://xjvkyofktqojuyequuxe.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable__w-crANhzjiYKJuh2AX39w_Kz1-Rf74';
@@ -2109,7 +1996,6 @@
 
     const CHECKOUTS = {
       corno: "https://link.syncpayments.com.br/GSqMNn",
-      famosinhas: "https://link.syncpayments.com.br/YqNmqp",
       promo_30: "https://link.syncpayments.com.br/ronwrZ",
       amador_30: "https://link.syncpayments.com.br/MicvMz",
       amador_90: "https://link.syncpayments.com.br/dmpxmp",
@@ -2353,7 +2239,6 @@
         const nomesFormatados = vipsAtivosLista.map(cat => {
           if (cat.startsWith('amador')) return '⭐ Amador Premium';
           if (cat.startsWith('cam')) return '🔥 Spycam Dark';
-          if (cat.startsWith('famosinhas')) return '✨ Famosinhas VIP';
           if (cat.startsWith('corno')) return '🐂 Corno & Hotwife VIP';
           if (cat.includes('promo')) return '💥 Oferta Dupla (Amador + Spycam)';
           return cat.toUpperCase();
@@ -2498,16 +2383,32 @@
       if (!usuarioAtual) return;
 
       try {
-        const { data: compras, error } = await _supabase
-          .from('compras_usuario')
-          .select('categoria_id')
-          .eq('user_id', usuarioAtual.id)
-          .gt('data_expiracao', new Date().toISOString());
+        const agoraIso = new Date().toISOString();
+        const filtroUsuario = `user_id.eq.${usuarioAtual.id},email.ilike.${usuarioAtual.email}`;
+
+        const [resAuto, resManual] = await Promise.all([
+          _supabase
+            .from('compras_usuario')
+            .select('categoria_id')
+            .or(filtroUsuario)
+            .gt('data_expiracao', agoraIso),
+          _supabase
+            .from('compras_manuais')
+            .select('categoria_id')
+            .or(filtroUsuario)
+            .gt('data_expiracao', agoraIso)
+        ]);
+
+        const todasCompras = [
+          ...(resAuto.data || []),
+          ...(resManual.data || [])
+        ];
 
         vipsAtivosLista = [];
-        if (compras && compras.length > 0 && !error) {
+        if (todasCompras.length > 0) {
           usuarioPossuiVip = true;
-          compras.forEach(item => {
+          todasCompras.forEach(item => {
+            if (!item.categoria_id) return;
             const catFull = item.categoria_id.toLowerCase();
             vipsAtivosLista.push(catFull);
 
@@ -2544,14 +2445,13 @@
     async function verificarSeUserEhVip(userId) {
       if (!userId) return false;
       try {
-        const { data } = await _supabase
-          .from('compras_usuario')
-          .select('id')
-          .eq('user_id', userId)
-          .gt('data_expiracao', new Date().toISOString())
-          .limit(1);
+        const agoraIso = new Date().toISOString();
+        const [resAuto, resManual] = await Promise.all([
+          _supabase.from('compras_usuario').select('id').eq('user_id', userId).gt('data_expiracao', agoraIso).limit(1),
+          _supabase.from('compras_manuais').select('id').eq('user_id', userId).gt('data_expiracao', agoraIso).limit(1)
+        ]);
 
-        return data && data.length > 0;
+        return ((resAuto.data && resAuto.data.length > 0) || (resManual.data && resManual.data.length > 0));
       } catch (err) {
         return false;
       }
