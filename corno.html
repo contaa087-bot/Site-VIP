@@ -112,7 +112,6 @@
       display: block;
     }
 
-    /* ESTILO DA PAGINAÇÃO NUMÉRICA IDÊNTICA AOS OUTROS VIPS */
     .pagination-bar {
       display: inline-flex;
       align-items: center;
@@ -193,21 +192,18 @@
       <a href="index.html" class="btn-voltar">← Início</a>
     </div>
 
-    <!-- CONTAINER DE CONTEÚDO LIBERADO -->
     <div id="conteudo-liberado" style="display: none;">
       <div id="feed-container" class="video-grid"></div>
       <div id="pagination-controls" style="text-align: center;"></div>
     </div>
 
-    <!-- MENSAGEM CASO O USUÁRIO NÃO TENHA ACESSO -->
     <div id="conteudo-bloqueado" style="display: none; text-align: center; color: #fff; padding: 60px 20px; background: var(--card-bg); border: 1px solid var(--border-neon); border-radius: 20px; margin-top: 20px;">
       <h3 style="font-size: 22px; color: #ef4444; margin-bottom: 10px;">🔒 Conteúdo Exclusivo Corno & Hotwife VIP</h3>
       <p style="margin: 0 0 24px; color: var(--text-sub);">Você precisa adquirir o acesso para visualizar esta galeria privativa.</p>
-      <a href="index.html#card-corno" class="tab-btn">Adquirir Acesso (R$ 19,90)</a>
+      <a href="index.html#card-corno" class="tab-btn">Adquirir Acesso (R$ 10,65)</a>
     </div>
   </main>
 
-  <!-- ARQUIVO DE MÍDIAS DO NOVO VIP -->
   <script src="links-corno.js"></script>
 
   <script>
@@ -237,8 +233,6 @@
         if (totalPaginas <= 1) return '';
 
         let html = '<div class="pagination-bar">';
-
-        // Botão Previous
         html += `<button class="pagination-btn" ${paginaAtual === 1 ? 'disabled' : ''} onclick="mudarPagina(${paginaAtual - 1})">Previous</button>`;
 
         let paginas = [];
@@ -262,9 +256,7 @@
           }
         });
 
-        // Botão Next
         html += `<button class="pagination-btn" ${paginaAtual === totalPaginas ? 'disabled' : ''} onclick="mudarPagina(${paginaAtual + 1})">Next</button>`;
-
         html += '</div>';
         return html;
       }
