@@ -66,7 +66,6 @@
       background: rgba(234, 179, 8, 0.3);
     }
 
-    /* BOTOES DAS ABAS MODERNOS */
     .tabs-container {
       display: flex;
       flex-wrap: wrap;
@@ -99,7 +98,6 @@
       box-shadow: 0 0 15px rgba(234, 179, 8, 0.4);
     }
 
-    /* GRID RESPONSIVO */
     .video-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -114,7 +112,6 @@
       }
     }
 
-    /* CARD INDIVIDUAL ESTILO NETFLIX */
     .media-card {
       background: var(--card-bg);
       border: 1px solid var(--border-neon);
@@ -143,7 +140,6 @@
       border: none;
     }
 
-    /* FOTOS DA GALERIA VIP */
     .media-card img.foto-galeria {
       width: 100%;
       height: auto;
@@ -153,7 +149,6 @@
       display: block;
     }
 
-    /* ESTILO DA PAGINAÇÃO NUMÉRICA */
     .pagination-bar {
       display: inline-flex;
       align-items: center;
@@ -210,7 +205,6 @@
     }
   </style>
 
-  <!-- CARREGA A BIBLIOTECA DO SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -221,7 +215,6 @@
       <a href="index.html" class="btn-voltar">← Início</a>
     </div>
 
-    <!-- ABAS NAVEGÁVEIS -->
     <div class="tabs-container">
       <button id="tab-amador" class="tab-btn active" onclick="alternarAba('amador')">📹 Amador - vazados - incesto</button>
       <button id="tab-omegle" class="tab-btn" onclick="alternarAba('omegle')">🎥 OmegleDark</button>
@@ -230,13 +223,11 @@
       <button id="tab-fotos" class="tab-btn" onclick="alternarAba('fotos')">🖼️ Fotos + vazadas</button>
     </div>
 
-    <!-- CONTAINER DE CONTEÚDO LIBERADO (GERENCIADO PELO APP.JS) -->
     <div id="conteudo-liberado" style="display: none;">
       <div id="feed-container" class="video-grid"></div>
       <div id="pagination-controls" style="text-align: center;"></div>
     </div>
 
-    <!-- MENSAGEM CASO O USUÁRIO NÃO TENHA ACESSO -->
     <div id="conteudo-bloqueado" style="display: none; text-align: center; color: #fff; padding: 60px 20px; background: var(--card-bg); border: 1px solid var(--border-neon); border-radius: 20px; margin-top: 20px;">
       <h3 style="font-size: 22px; color: #facc15; margin-bottom: 10px;">🔒 Conteúdo Exclusivo VIP Amador</h3>
       <p style="margin: 0 0 24px; color: var(--text-sub);">Você precisa adquirir o acesso para visualizar esta galeria privativa.</p>
@@ -244,7 +235,6 @@
     </div>
   </main>
 
-  <!-- ARQUIVOS DE MÍDIA -->
   <script src="links-amador.js"></script>
   <script src="links-omegle.js"></script>
   <script src="links-funk.js"></script>
@@ -252,18 +242,14 @@
   <script src="links-flagras.js"></script>
   <script src="links-fotos-amador.js"></script>
 
-  <!-- DEFINE A CATEGORIA CORRETA ANTES DO APP.JS -->
   <script>
     window.categoriaId = 'amador';
   </script>
 
-  <!-- CARREGA O APP.JS COM SUPABASE (FAZ A VERIFICAÇÃO DE SEGURANÇA) -->
   <script src="app.js"></script>
 
-  <!-- NAVEGAÇÃO E EXIBIÇÃO DOS VÍDEOS/FOTOS -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-
       const subcategoriasAmador = {
         amador: window.linksAmador || [],
         omegle: window.linksOmegle || [],
@@ -304,8 +290,6 @@
         if (totalPaginas <= 1) return '';
 
         let html = '<div class="pagination-bar">';
-
-        // Botão Previous
         html += `<button class="pagination-btn" ${paginaAtual === 1 ? 'disabled' : ''} onclick="mudarPagina(${paginaAtual - 1})">Previous</button>`;
 
         let paginas = [];
@@ -329,9 +313,7 @@
           }
         });
 
-        // Botão Next
         html += `<button class="pagination-btn" ${paginaAtual === totalPaginas ? 'disabled' : ''} onclick="mudarPagina(${paginaAtual + 1})">Next</button>`;
-
         html += '</div>';
         return html;
       }
