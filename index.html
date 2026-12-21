@@ -467,10 +467,6 @@
       scrollbar-color: var(--accent-red) #030305;
     }
 
-    .preview-carousel.interagindo {
-      scroll-snap-type: none;
-    }
-
     .preview-carousel::-webkit-scrollbar {
       height: 5px;
     }
@@ -1040,7 +1036,7 @@
   <!-- BOTÃO FLUTUANTE DE AJUDA / SUPORTE -->
   <a href="https://t.me/ksuporte?text=Hello%20I%20%20need%20Paypal%20support%20site" target="_blank" class="floating-support-btn" aria-label="Suporte e Ajuda">
     <span>🌐</span>
-    <span>Ajuda / Suporte</span>
+    <span>Ajuda / Support</span>
   </a>
 
   <!-- POP-UP +18 -->
@@ -1932,86 +1928,6 @@
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
       });
     }
-  </script>
-
-  <script>
-    (function () {
-      function iniciarCarrosseis() {
-        document.querySelectorAll(".preview-carousel").forEach((carousel) => {
-          if (carousel.dataset.loopReady === "1") return;
-          carousel.dataset.loopReady = "1";
-
-          const originais = Array.from(carousel.children);
-          if (originais.length < 2) return;
-
-          originais.forEach((item) => {
-            const clone = item.cloneNode(true);
-            clone.setAttribute("aria-hidden", "true");
-            carousel.appendChild(clone);
-          });
-
-          let pausado = false;
-          let pos = carousel.scrollLeft || 0;
-          let rafId = null;
-          const velocidade = 0.7;
-
-          carousel.style.scrollSnapType = "none";
-
-          function pausar() {
-            if (pausado) return;
-            pausado = true;
-            carousel.classList.add("interagindo");
-            carousel.style.scrollSnapType = "x proximity";
-            if (rafId) {
-              cancelAnimationFrame(rafId);
-              rafId = null;
-            }
-          }
-
-          carousel.addEventListener("pointerdown", pausar, { passive: true });
-          carousel.addEventListener("touchstart", pausar, { passive: true });
-          carousel.addEventListener("wheel", pausar, { passive: true });
-
-          carousel.querySelectorAll("video").forEach((video) => {
-            video.addEventListener("play", pausar);
-            video.addEventListener("pointerdown", pausar, { passive: true });
-          });
-
-          function tick() {
-            if (pausado) return;
-            const metade = carousel.scrollWidth / 2;
-            if (metade > carousel.clientWidth + 8) {
-              pos += velocidade;
-              if (pos >= metade) pos -= metade;
-              carousel.scrollLeft = Math.round(pos);
-            }
-            rafId = requestAnimationFrame(tick);
-          }
-
-          carousel.addEventListener("scroll", () => {
-            if (!pausado) return;
-            const metade = carousel.scrollWidth / 2;
-            if (metade <= 0) return;
-            if (carousel.scrollLeft >= metade + 180) {
-              carousel.scrollLeft -= metade;
-            } else if (carousel.scrollLeft <= 0) {
-              carousel.scrollLeft += metade;
-            }
-          }, { passive: true });
-
-          requestAnimationFrame(() => {
-            rafId = requestAnimationFrame(tick);
-          });
-        });
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", iniciarCarrosseis);
-      } else {
-        iniciarCarrosseis();
-      }
-      window.addEventListener("load", iniciarCarrosseis);
-    })();
   </script>
 </body>
 </html>
