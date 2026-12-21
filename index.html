@@ -1934,73 +1934,84 @@
     }
   </script>
 
-  <!-- CARROSSEL INFINITO NAS PRÉVIAS (PAUSA AO INTERAGIR) -->
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const carrosseis = document.querySelectorAll(".preview-carousel");
+    (function () {
+      function iniciarCarrosseis() {
+        document.querySelectorAll(".preview-carousel").forEach((carousel) => {
+          if (carousel.dataset.loopReady === "1") return;
+          carousel.dataset.loopReady = "1";
 
-      carrosseis.forEach((carousel) => {
-        const itensOriginais = Array.from(carousel.children);
-        if (itensOriginais.length < 2) return;
+          const originais = Array.from(carousel.children);
+          if (originais.length < 2) return;
 
-        // Clona os itens para criar efeito infinito no scroll
-        itensOriginais.forEach((item) => {
-          const clone = item.cloneNode(true);
-          clone.setAttribute("aria-hidden", "true");
-          carousel.appendChild(clone);
-        });
+          originais.forEach((item) => {
+            const clone = item.cloneNode(true);
+            clone.setAttribute("aria-hidden", "true");
+            carousel.appendChild(clone);
+          });
 
-        let pausadoPeloUsuario = false;
-        let rafId = null;
-        const velocidadePx = 0.45; // Ajuste fino da velocidade automática
+          let pausado = false;
+          let pos = carousel.scrollLeft || 0;
+          let rafId = null;
+          const velocidade = 0.7;
 
-        function pausarCarrossel() {
-          pausadoPeloUsuario = true;
-          carousel.classList.add("interagindo");
-          if (rafId) {
-            cancelAnimationFrame(rafId);
-            rafId = null;
-          }
-        }
+          carousel.style.scrollSnapType = "none";
 
-        // Pausa ao arrastar, tocar, rolar ou dar play em qualquer vídeo
-        carousel.addEventListener("pointerdown", pausarCarrossel, { passive: true });
-        carousel.addEventListener("touchstart", pausarCarrossel, { passive: true });
-        carousel.addEventListener("wheel", pausarCarrossel, { passive: true });
-
-        carousel.querySelectorAll("video").forEach((video) => {
-          video.addEventListener("play", pausarCarrossel);
-          video.addEventListener("pointerdown", pausarCarrossel, { passive: true });
-        });
-
-        function passo() {
-          if (pausadoPeloUsuario) return;
-
-          const metadeScroll = carousel.scrollWidth / 2;
-          if (metadeScroll > 0) {
-            carousel.scrollLeft += velocidadePx;
-            if (carousel.scrollLeft >= metadeScroll) {
-              carousel.scrollLeft -= metadeScroll;
+          function pausar() {
+            if (pausado) return;
+            pausado = true;
+            carousel.classList.add("interagindo");
+            carousel.style.scrollSnapType = "x proximity";
+            if (rafId) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
             }
           }
-          rafId = requestAnimationFrame(passo);
-        }
 
-        // Também faz wrap infinito quando o usuário arrasta manualmente até o fim
-        carousel.addEventListener("scroll", () => {
-          const metadeScroll = carousel.scrollWidth / 2;
-          if (metadeScroll <= 0) return;
+          carousel.addEventListener("pointerdown", pausar, { passive: true });
+          carousel.addEventListener("touchstart", pausar, { passive: true });
+          carousel.addEventListener("wheel", pausar, { passive: true });
 
-          if (carousel.scrollLeft >= metadeScroll + 220) {
-            carousel.scrollLeft -= metadeScroll;
-          } else if (carousel.scrollLeft <= 0 && pausadoPeloUsuario) {
-            carousel.scrollLeft += metadeScroll;
+          carousel.querySelectorAll("video").forEach((video) => {
+            video.addEventListener("play", pausar);
+            video.addEventListener("pointerdown", pausar, { passive: true });
+          });
+
+          function tick() {
+            if (pausado) return;
+            const metade = carousel.scrollWidth / 2;
+            if (metade > carousel.clientWidth + 8) {
+              pos += velocidade;
+              if (pos >= metade) pos -= metade;
+              carousel.scrollLeft = Math.round(pos);
+            }
+            rafId = requestAnimationFrame(tick);
           }
-        }, { passive: true });
 
-        rafId = requestAnimationFrame(passo);
-      });
-    });
+          carousel.addEventListener("scroll", () => {
+            if (!pausado) return;
+            const metade = carousel.scrollWidth / 2;
+            if (metade <= 0) return;
+            if (carousel.scrollLeft >= metade + 180) {
+              carousel.scrollLeft -= metade;
+            } else if (carousel.scrollLeft <= 0) {
+              carousel.scrollLeft += metade;
+            }
+          }, { passive: true });
+
+          requestAnimationFrame(() => {
+            rafId = requestAnimationFrame(tick);
+          });
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", iniciarCarrosseis);
+      } else {
+        iniciarCarrosseis();
+      }
+      window.addEventListener("load", iniciarCarrosseis);
+    })();
   </script>
 </body>
 </html>
